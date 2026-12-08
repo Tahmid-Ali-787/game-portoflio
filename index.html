@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="A playable 2D platformer portfolio — three connected pixel-art worlds holding a complete creative-developer portfolio.">
+  <meta name="theme-color" content="#070611">
+  <title>Tahmid Ali — Realms Portfolio | Playable 2D Game Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23101020'/><rect x='4' y='4' width='8' height='8' fill='%23ffd96a'/></svg>">
+  <link rel="stylesheet" href="css/style.css?v=18">
+</head>
+<body>
+
+  <!-- ======= game canvas ======= -->
+  <div id="stage"><canvas id="game" width="480" height="270" aria-label="Playable 2D portfolio game"></canvas></div>
+
+  <!-- ======= HUD (in-game) ======= -->
+  <div id="hud">
+    <div class="hud-group">
+      <div id="world-chip"><span id="hc-world">VICTOR SHIRE</span> · <span id="log-count">LOG 0/12</span></div>
+    </div>
+    <div class="hud-group">
+      <button id="btn-map-hud"   aria-label="Open world map">🗺 MAP</button>
+      <button id="btn-index-hud" aria-label="Open portfolio index">⌨ PORTFOLIO</button>
+      <button id="btn-sound-hud" aria-label="Toggle sound">🔊 SOUND ON</button>
+    </div>
+  </div>
+
+  <!-- ======= always-visible controls strip (top center) ======= -->
+  <div id="controls-strip" aria-hidden="true">
+    <span class="cs-key">A/D</span> → Move
+    <span class="cs-dot">·</span>
+    <span class="cs-key">SPACE</span> → Jump
+    <span class="cs-dot">·</span>
+    <span class="cs-key">E</span> → Look
+    <span class="cs-dot">·</span>
+    <span class="cs-key">X/CLICK</span> → Attack
+    <span class="cs-dot">·</span>
+    <span class="cs-key">M</span> → Map
+    <span class="cs-dot">·</span>
+    <span class="cs-key">P</span> → Index
+  </div>
+
+  <!-- ======= touch controls ======= -->
+  <div id="touch-controls" aria-hidden="true">
+    <div id="tc-left">
+      <button class="tbtn tall" id="btn-left"  aria-label="Move left">◀</button>
+      <button class="tbtn tall" id="btn-right" aria-label="Move right">▶</button>
+    </div>
+    <div id="tc-right">
+      <button class="tbtn" id="btn-map"  aria-label="Open map">🗺</button>
+      <button class="tbtn" id="btn-use"  aria-label="Interact">E</button>
+      <button class="tbtn" id="btn-atk"  aria-label="Attack">⚔</button>
+      <button class="tbtn tall" id="btn-jump" aria-label="Jump">JUMP</button>
+    </div>
+  </div>
+
+  <!-- ======= opening / title screen ======= -->
+  <div id="title-screen">
+    <div id="title-card" class="pixel-frame">
+      <div class="topline">◈ REALMS PORTFOLIO ◈</div>
+      <h1>TAHMID ALI</h1>
+      <div class="role">CREATIVE DEVELOPER</div>
+      <div class="tagline">Explore my world. Discover my work.</div>
+      <div class="title-buttons">
+        <button class="big gold" id="btn-enter">ENTER MY WORLD</button>
+        <div class="row">
+          <button id="btn-portfolio">VIEW PORTFOLIO</button>
+          <button id="btn-sound-title">🔊 SOUND ON</button>
+          <button id="btn-help">? HELP</button>
+        </div>
+      </div>
+      <div id="title-foot">
+        Three connected worlds · 12 portfolio sections · 6 portals.<br>
+        A real 2D platformer — run, jump, inspect, travel.
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= world map ======= -->
+  <div id="map-screen" class="screen" role="dialog" aria-label="Choose a world">
+    <div class="map-inner">
+      <h2>SELECT YOUR STARTING REALM</h2>
+      <div class="map-sub">All worlds are open — travel between them through portals at any time.</div>
+      <div id="map-cards"></div>
+      <button class="panel-close" id="map-close">→ CANCEL</button>
+    </div>
+  </div>
+
+  <!-- ======= section / portfolio panel ======= -->
+  <div id="panel-overlay" class="screen" role="dialog" aria-label="Portfolio section">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">…</span>
+        <span class="panel-world">…</span>
+        <button class="panel-close" aria-label="Close panel">✕ ESC</button>
+      </div>
+      <div class="panel-body"></div>
+    </div>
+  </div>
+
+  <!-- ======= help ======= -->
+  <div id="help-overlay" class="screen" role="dialog" aria-label="Help">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">HOW TO PLAY</span>
+        <button class="panel-close help-close" aria-label="Close help">✕ ESC</button>
+      </div>
+      <div class="panel-body">
+        <p><b style="color:var(--gold)">GOAL</b> — explore three connected worlds. Glowing objects hold portfolio sections; gold gem + label appears when you are close.</p>
+        <table class="controls">
+          <tr><td class="ck">A / D</td><td>Move left / right</td></tr>
+          <tr><td class="ck">SPACE</td><td>Jump (also W / ↑ · hold for a higher arc)</td></tr>
+          <tr><td class="ck">E</td><td>Look at glowing objects · enter portals</td></tr>
+          <tr><td class="ck">X / CLICK</td><td>Sword attack — strike the realm's enemies</td></tr>
+          <tr><td class="ck">M</td><td>World map — jump to any realm instantly</td></tr>
+          <tr><td class="ck">P</td><td>Classic portfolio index</td></tr>
+          <tr><td class="ck">F</td><td>Sound on/off</td></tr>
+          <tr><td class="ck">ESC</td><td>Close panels and screens</td></tr>
+        </table>
+        <h4>Portals</h4>
+        <p>Each realm holds two discs leading to the other two realms. Step in and press E — the journey preserves everything you discovered.</p>
+        <h4>Mobile</h4>
+        <p>Touch buttons appear automatically on phones and tablets.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= transition ======= -->
+  <div id="transition" class="screen" aria-hidden="true">
+    <div style="text-align:center">
+      <span class="trans-glyph">✦</span>
+      <div class="trans-name">…</div>
+      <span class="trans-sub">…</span>
+    </div>
+  </div>
+
+  <!-- ======= world banner ======= -->
+  <div id="world-banner" aria-hidden="true">
+    <div class="wb-name">VICTOR SHIRE</div>
+    <span class="wb-sub">Old Roads &amp; Northern Pines</span>
+  </div>
+
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="js/content.js?v=18"></script>
+  <script src="js/sprites.js?v=18"></script>
+  <script src="js/worlds.js?v=18"></script>
+  <script src="js/audio.js?v=18"></script>
+  <script>
+    // keep the HUD world chip fresh
+    setInterval(() => {
+      if (GAME.world) document.getElementById('hc-world').textContent = GAME.world.name;
+    }, 500);
+  </script>
+  <script src="js/game.js?v=18"></script>
+</body>
+</html>
