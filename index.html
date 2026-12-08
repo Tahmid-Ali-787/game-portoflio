@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="description" content="A playable 2D platformer portfolio — three connected pixel-art worlds holding the portfolio of Tahmid Ali, Computer Science student.">
   <meta name="theme-color" content="#070611">
   <title>Tahmid Ali</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23101020'/><rect x='4' y='4' width='8' height='8' fill='%23ffd96a'/></svg>">
-  <link rel="stylesheet" href="css/style.css?v=19">
+  <link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body>
 
@@ -21,8 +23,8 @@
     </div>
     <div class="hud-group">
       <button id="btn-map-hud"   aria-label="Open world map">🗺 MAP</button>
-      <button id="btn-index-hud" aria-label="Open portfolio index">⌨ PORTFOLIO</button>
-      <button id="btn-sound-hud" aria-label="Toggle sound">🔊 SOUND ON</button>
+      <button id="btn-index-hud" aria-label="Open portfolio index"><span class="hud-desk">⌨ PORTFOLIO</span><span class="hud-mob">INDEX</span></button>
+      <button id="btn-sound-hud" aria-label="Toggle sound">🔊<span class="hud-sound-txt"> SOUND ON</span></button>
     </div>
   </div>
 
@@ -48,7 +50,6 @@
       <button class="tbtn tall" id="btn-right" aria-label="Move right">▶</button>
     </div>
     <div id="tc-right">
-      <button class="tbtn" id="btn-map"  aria-label="Open map">🗺</button>
       <button class="tbtn" id="btn-use"  aria-label="Interact">E</button>
       <button class="tbtn" id="btn-atk"  aria-label="Attack">⚔</button>
       <button class="tbtn tall" id="btn-jump" aria-label="Jump">JUMP</button>
@@ -93,7 +94,7 @@
       <div class="panel-head">
         <span class="panel-title">…</span>
         <span class="panel-world">…</span>
-        <button class="panel-close" aria-label="Close panel">✕ ESC</button>
+        <button class="panel-close" aria-label="Close panel">✕<span class="esc-hint"> ESC</span></button>
       </div>
       <div class="panel-body"></div>
     </div>
@@ -104,7 +105,7 @@
     <div class="panel">
       <div class="panel-head">
         <span class="panel-title">HOW TO PLAY</span>
-        <button class="panel-close help-close" aria-label="Close help">✕ ESC</button>
+        <button class="panel-close help-close" aria-label="Close help">✕<span class="esc-hint"> ESC</span></button>
       </div>
       <div class="panel-body">
         <p><b style="color:var(--gold)">GOAL</b> — explore three connected worlds. Glowing objects hold portfolio sections; gold gem + label appears when you are close.</p>
@@ -121,7 +122,7 @@
         <h4>Portals</h4>
         <p>Each realm holds two discs leading to the other two realms. Step in and press E — the journey preserves everything you discovered.</p>
         <h4>Mobile</h4>
-        <p>Touch buttons appear automatically on phones and tablets.</p>
+        <p>Use ◀ / ▶ (or slide your thumb across them) to run, JUMP to leap, ⚔ or tap the screen to attack, and tap E (or the glowing prompt) to inspect objects and enter portals. Use the top bar for the World Map and Portfolio Index.</p>
       </div>
     </div>
   </div>
@@ -143,16 +144,16 @@
 
   <div id="toasts" aria-live="polite"></div>
 
-  <script src="js/content.js?v=19"></script>
-  <script src="js/sprites.js?v=19"></script>
-  <script src="js/worlds.js?v=19"></script>
-  <script src="js/audio.js?v=19"></script>
+  <script src="js/content.js?v=20"></script>
+  <script src="js/sprites.js?v=20"></script>
+  <script src="js/worlds.js?v=20"></script>
+  <script src="js/audio.js?v=20"></script>
   <script>
     // keep the HUD world chip fresh
     setInterval(() => {
       if (GAME.world) document.getElementById('hc-world').textContent = GAME.world.name;
     }, 500);
   </script>
-  <script src="js/game.js?v=19"></script>
+  <script src="js/game.js?v=20"></script>
 </body>
 </html>

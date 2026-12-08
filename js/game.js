@@ -74,6 +74,8 @@ const GAME = {
 
     this.fitStage();
     addEventListener('resize', () => this.fitStage());
+    addEventListener('orientationchange', () => setTimeout(() => this.fitStage(), 80));
+    window.visualViewport?.addEventListener('resize', () => this.fitStage());
 
     // persistent progress
     this.updateLogbook();
@@ -133,13 +135,39 @@ const GAME = {
   },
 
   fitStage() {
-    const iw = innerWidth, ih = innerHeight;
+    const stage = document.getElementById('stage');
+    const cs = stage ? getComputedStyle(stage) : null;
+    const padX = cs ? (parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)) : 0;
+    const padY = cs ? (parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) : 0;
+    const vw = window.visualViewport ? window.visualViewport.width : innerWidth;
+    const vh = window.visualViewport ? window.visualViewport.height : innerHeight;
+    const iw = Math.max(240, vw - padX);
+    const ih = Math.max(160, vh - padY);
     // scale to fill as much of the viewport as possible
     // (nearest-neighbor 'pixelated' rendering keeps the art crisp)
     const s = Math.max(0.5, Math.min(iw / VW, ih / VH));
     const cv = this.canvas;
     cv.style.width = (VW * s) + 'px';
     cv.style.height = (VH * s) + 'px';
+  },
+
+  setState(s) {
+    this.state = s;
+    document.body.classList.toggle('state-play', s === 'play');
+    if (s !== 'play') this.clearInput();
+    this.fitStage();
+  },
+
+  clearInput() {
+    this.input.left = 0;
+    this.input.right = 0;
+    this.input.jumpHeld = 0;
+    this.jumpBuf = 0;
+    document.querySelectorAll('#touch-controls .tbtn.active').forEach(b => b.classList.remove('active'));
+  },
+
+  isTouchUI() {
+    return document.body.classList.contains('has-touch') || matchMedia('(pointer: coarse)').matches;
   },
 
   /* ------------------------------------------------------------- worlds */
@@ -354,29 +382,120 @@ const GAME = {
         case 'w': case 'arrowup': case ' ': this.input.jumpHeld = 0; break;
       }
     });
-    // touch controls
-    const bindHold = (id, on, off) => {
+    // clear held keys/touches if tab loses focus
+    addEventListener('blur', () => this.clearInput());
+    document.addEventListener('visibilitychange', () => { if (document.hidden) this.clearInput(); });
+
+    // mark touch UI if user touches screen (helps hybrid/WebView devices)
+    addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch') document.body.classList.add('has-touch');
+    }, { passive: true });
+
+    // slide-friendly left/right D-pad with multi-touch pointer capture
+    const tcLeft = document.getElementById('tc-left');
+    const btnL = document.getElementById('btn-left');
+    const btnR = document.getElementById('btn-right');
+    if (tcLeft && btnL && btnR) {
+      const movePointers = new Map();
+      const syncMove = () => {
+        let dir = 0;
+        for (const d of movePointers.values()) dir = d;
+        this.input.left = dir === -1 ? 1 : 0;
+        this.input.right = dir === 1 ? 1 : 0;
+        btnL.classList.toggle('active', dir === -1);
+        btnR.classList.toggle('active', dir === 1);
+      };
+      const dirForX = x => {
+        const rl = btnL.getBoundingClientRect();
+        const rr = btnR.getBoundingClientRect();
+        const mid = (rl.right + rr.left) / 2;
+        return x < mid ? -1 : 1;
+      };
+      tcLeft.addEventListener('pointerdown', e => {
+        e.preventDefault(); AUDIO.wake();
+        tcLeft.setPointerCapture?.(e.pointerId);
+        movePointers.set(e.pointerId, dirForX(e.clientX));
+        syncMove();
+      });
+      tcLeft.addEventListener('pointermove', e => {
+        if (!movePointers.has(e.pointerId)) return;
+        e.preventDefault();
+        const d = dirForX(e.clientX);
+        if (movePointers.get(e.pointerId) !== d) {
+          movePointers.set(e.pointerId, d);
+          syncMove();
+        }
+      });
+      const endMove = e => {
+        if (!movePointers.has(e.pointerId)) return;
+        movePointers.delete(e.pointerId);
+        syncMove();
+      };
+      tcLeft.addEventListener('pointerup', endMove);
+      tcLeft.addEventListener('pointercancel', endMove);
+    }
+
+    // jump button with pointer capture so thumb drift doesn't cut jump short
+    const btnJump = document.getElementById('btn-jump');
+    if (btnJump) {
+      const jumpPointers = new Set();
+      btnJump.addEventListener('pointerdown', e => {
+        e.preventDefault(); AUDIO.wake();
+        btnJump.setPointerCapture?.(e.pointerId);
+        jumpPointers.add(e.pointerId);
+        if (jumpPointers.size === 1) {
+          this.jumpBuf = 0.13;
+          this.input.jumpHeld = 1;
+          btnJump.classList.add('active');
+        }
+      });
+      const endJump = e => {
+        if (!jumpPointers.has(e.pointerId)) return;
+        jumpPointers.delete(e.pointerId);
+        if (jumpPointers.size === 0) {
+          this.input.jumpHeld = 0;
+          btnJump.classList.remove('active');
+        }
+      };
+      btnJump.addEventListener('pointerup', endJump);
+      btnJump.addEventListener('pointercancel', endJump);
+    }
+
+    const bindTap = (id, fn) => {
       const el = document.getElementById(id); if (!el) return;
-      const dn = e => { e.preventDefault(); AUDIO.wake(); on(); el.classList.add('active'); };
-      const up = e => { e.preventDefault(); off(); el.classList.remove('active'); };
-      el.addEventListener('pointerdown', dn);
-      el.addEventListener('pointerup', up);
-      el.addEventListener('pointerleave', up);
-      el.addEventListener('pointercancel', up);
+      el.addEventListener('pointerdown', e => {
+        e.preventDefault(); AUDIO.wake();
+        el.classList.add('active');
+        fn();
+      });
+      const off = () => el.classList.remove('active');
+      el.addEventListener('pointerup', off);
+      el.addEventListener('pointercancel', off);
+      el.addEventListener('pointerleave', off);
     };
-    bindHold('btn-left',  () => this.input.left = 1,  () => this.input.left = 0);
-    bindHold('btn-right', () => this.input.right = 1, () => this.input.right = 0);
-    let jumpHold = false;
-    bindHold('btn-jump', () => { this.jumpBuf = 0.13; this.input.jumpHeld = 1; }, () => this.input.jumpHeld = 0);
-    document.getElementById('btn-use')?.addEventListener('pointerdown', e => { e.preventDefault(); AUDIO.wake(); this.doInteract(); });
-    // left-click (or tap) anywhere on the world canvas also swings the sword
+    bindTap('btn-use', () => this.doInteract());
+    bindTap('btn-atk', () => this.doAttack());
+
+    // tap/click on canvas: interact if tapping directly on focused prop/prompt, otherwise attack
     document.getElementById('game').addEventListener('pointerdown', e => {
       if (this.state !== 'play') return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      e.preventDefault(); AUDIO.wake(); this.doAttack();
+      e.preventDefault(); AUDIO.wake();
+      if (this.focus) {
+        const rect = this.canvas.getBoundingClientRect();
+        const cx = (e.clientX - rect.left) * (VW / rect.width);
+        const cy = (e.clientY - rect.top) * (VH / rect.height);
+        const cam = Math.round(this.camX);
+        const px = this.focus.gx - cam;
+        const promptX = clamp(px, 88, VW - 88);
+        const py = this.focus.gy;
+        if ((Math.abs(cx - px) < 34 || Math.abs(cx - promptX) < 56) && Math.abs(cy - py) < 52) {
+          this.doInteract();
+          return;
+        }
+      }
+      this.doAttack();
     });
-    document.getElementById('btn-atk')?.addEventListener('pointerdown', e => { e.preventDefault(); AUDIO.wake(); this.doAttack(); });
-    document.getElementById('btn-map')?.addEventListener('pointerdown', e => { e.preventDefault(); if (this.state === 'play') this.showMap(); });
   },
 
   bindUI() {
@@ -388,8 +507,12 @@ const GAME = {
     document.getElementById('btn-sound-hud')?.addEventListener('click', () => this.toggleSound());
     document.getElementById('btn-map-hud')?.addEventListener('click', () => this.state === 'play' && this.showMap());
     document.getElementById('btn-index-hud')?.addEventListener('click', () => this.showPanel(null, 'index'));
-    // panel close
+    // panel close & backdrop tap to dismiss
     document.querySelectorAll('.panel-close').forEach(b => b.addEventListener('click', () => this.resumeFromOverlay()));
+    ['panel-overlay', 'map-screen', 'help-overlay'].forEach(id => {
+      const ov = document.getElementById(id);
+      ov?.addEventListener('click', e => { if (e.target === ov) this.resumeFromOverlay(); });
+    });
 
     // index tag rail: sync scroll so the clicked section lands BELOW the
     // sticky, solid tags bar — never hidden underneath it
@@ -421,10 +544,12 @@ const GAME = {
     this.updateSoundButtons();
   },
   updateSoundButtons() {
-    const label = this.soundOn ? '🔊 SOUND ON' : '🔇 SOUND OFF';
-    ['btn-sound-title', 'btn-sound-hud'].forEach(id => {
-      const el = document.getElementById(id); if (el) el.textContent = label;
-    });
+    const icon = this.soundOn ? '🔊' : '🔇';
+    const word = this.soundOn ? 'SOUND ON' : 'SOUND OFF';
+    const titleBtn = document.getElementById('btn-sound-title');
+    if (titleBtn) titleBtn.textContent = `${icon} ${word}`;
+    const hudBtn = document.getElementById('btn-sound-hud');
+    if (hudBtn) hudBtn.innerHTML = `${icon}<span class="hud-sound-txt"> ${word}</span>`;
   },
   updateLogbook() {
     const el = document.getElementById('log-count');
@@ -449,19 +574,22 @@ const GAME = {
       if (d < bd) { bd = d; best = it; }
     });
     this.focus = best;
+    const useBtn = document.getElementById('btn-use');
+    if (useBtn) useBtn.classList.toggle('ready', !!(best && this.state === 'play'));
   },
 
   doInteract() {
     if (this.state !== 'play') return;
     this.focusUpdate();
-    if (!this.focus) { AUDIO.sfx('ui'); return; }
-    this.player.facing = this.focus.x > this.player.x ? 1 : -1;
+    const f = this.focus;
+    if (!f) { AUDIO.sfx('ui'); return; }
+    this.player.facing = f.x > this.player.x ? 1 : -1;
     this.interactT = 0.45;
     AUDIO.sfx('interact');
     setTimeout(() => {
       if (this.state !== 'play') return;
-      if (this.focus.type === 'node') this.showPanel(this.focus.ref.node);
-      else this.travel(this.focus.ref.target);
+      if (f.type === 'node') this.showPanel(f.ref.node);
+      else this.travel(f.ref.target);
     }, 170);
   },
 
@@ -485,7 +613,7 @@ const GAME = {
   /* --------------------------------------------------------- transitions */
   travel(targetId) {
     AUDIO.sfx('portal');
-    this.state = 'transition';
+    this.setState('transition');
     const ov = document.getElementById('transition');
     const dest = WORLDS[targetId];
     ov.querySelector('.trans-name').textContent = dest.name;
@@ -496,7 +624,7 @@ const GAME = {
       setTimeout(() => {
         ov.classList.remove('visible');
         this.showWorldBanner();
-        setTimeout(() => { this.state = 'play'; }, 250);
+        setTimeout(() => { this.setState('play'); }, 250);
       }, 260);
     }, 620);
   },
@@ -523,7 +651,7 @@ const GAME = {
   showMap() {
     if (this.state !== 'play' && this.state !== 'title') return;
     AUDIO.sfx('switch');
-    if (this.state === 'play') this.state = 'map';
+    if (this.state === 'play') this.setState('map');
     const ms = document.getElementById('map-screen');
     ms.classList.add('visible');
     const holder = ms.querySelector('#map-cards');
@@ -538,7 +666,6 @@ const GAME = {
           `<div class="wc-meta"><span class="wc-name">${w.name}</span><span class="wc-sub">${w.subtitle}</span>
            <span class="wc-go">→ TRAVEL HERE</span></div>`);
         card.addEventListener('click', () => {
-          if (this.state === 'map') this.state = 'play';
           AUDIO.sfx('switch');
           ms.classList.remove('visible');
           document.getElementById('title-screen').classList.add('hidden');
@@ -546,10 +673,13 @@ const GAME = {
             this.loadWorld(w.id, null, false);
             this.player = this.player || this.makePlayer();
             this.player.x = w.spawn.x; this.player.y = w.spawn.y;
-            this.state = 'play';
+            this.setState('play');
             this.showWorldBanner();
             if (!this.hintSeen) {
-              setTimeout(() => this.toast('Objects pulse gold when they hold a portfolio section — press E nearby.'), 2600);
+              const hint = this.isTouchUI()
+                ? 'Objects pulse gold when they hold a portfolio section — tap E nearby.'
+                : 'Objects pulse gold when they hold a portfolio section — press E nearby.';
+              setTimeout(() => this.toast(hint), 2600);
               this.hintSeen = true;
             }
           }, 290);
@@ -571,22 +701,23 @@ const GAME = {
   resumeFromOverlay() {
     AUDIO.sfx('ui');
     ['panel-overlay', 'map-screen', 'help-overlay'].forEach(id => document.getElementById(id)?.classList.remove('visible'));
-    if (this.state === 'help') this.state = this.helpPrev || 'play';
-    else if (this.state === 'map') this.state = 'play';
-    else if (this.state === 'panel') this.state = 'play';
+    if (this.state === 'help') this.setState(this.helpPrev || 'play');
+    else if (this.state === 'map') this.setState('play');
+    else if (this.state === 'panel') this.setState(this.panelPrev || 'play');
   },
 
   showHelp() {
     this.helpPrev = this.state === 'help' ? this.helpPrev : this.state;
     const ov = document.getElementById('help-overlay');
     ov.classList.add('visible');
-    ov.querySelector('.help-close').onclick = () => { ov.classList.remove('visible'); this.state = this.helpPrev || 'play'; };
-    this.state = 'help';
+    ov.querySelector('.help-close').onclick = () => { ov.classList.remove('visible'); this.setState(this.helpPrev || 'play'); };
+    this.setState('help');
   },
 
   /* ------------------------------------------------------------ panels */
   showPanel(nodeKey, mode) {
-    this.state = 'panel';
+    this.panelPrev = this.state === 'panel' ? this.panelPrev : this.state;
+    this.setState('panel');
     AUDIO.sfx('interact');
     const ov = document.getElementById('panel-overlay');
     ov.classList.add('visible');
@@ -857,7 +988,7 @@ const GAME = {
       const cam = Math.round(this.camX);
       const fx = clamp(this.focus.gx - cam, 88, VW - 88);   // keep plate fully on-screen
       const fy = this.focus.gy + Math.sin(this.t * 4) * 2;
-      const coarse = matchMedia('(pointer: coarse)').matches;
+      const coarse = this.isTouchUI();
       const verb = coarse ? 'TAP' : 'PRESS';
       const action = this.focus.type === 'portal' ? 'ENTER' : 'REVEAL';
       this.prompt(c, fx, fy - 12, `${verb} E TO ${action}`);
