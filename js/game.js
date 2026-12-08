@@ -1057,6 +1057,8 @@ const PANELS = (() => {
     return a.join(' ');
   };
 
+  const emptyNote = msg => `<p class="faint">${esc(msg)}</p>`;
+
   const P = {};
 
   P.home = () => {
@@ -1095,14 +1097,14 @@ const PANELS = (() => {
         <div class="linkrow">${links(p.links)}</div>
       </details>`).join('');
 
-  P.experience = () => CONTENT.experience.map(e => `
+  P.experience = () => (CONTENT.experience.length ? CONTENT.experience.map(e => `
       <div class="sec-card exp">
         <div class="exp-head"><span class="exp-title">${esc(e.title)}</span><span class="exp-org">${esc(e.org)}</span><span class="exp-date">${esc(e.dates)}</span></div>
         <ul>${list(e.duties)}</ul>
         <p class="k inline">Key achievements</p><ul class="ach">${list(e.achievements)}</ul>
         <div class="chips">${e.tech.map(t => `<span class="chip small">${esc(t)}</span>`).join('')}</div>
         <div class="linkrow">${e.link ? `<a class="chip small" href="${esc(e.link)}" target="_blank" rel="noopener">🔗 RELATED</a>` : ''}</div>
-      </div>`).join('');
+      </div>`).join('') : emptyNote('No professional experience yet — currently studying Computer Science & Engineering at Metropolitan University.'));
 
   P.education = () => CONTENT.education.map(e => `
       <div class="sec-card">
@@ -1112,33 +1114,33 @@ const PANELS = (() => {
         ${e.honors.length ? `<p class="k inline">Accomplishments</p><ul>${list(e.honors)}</ul>` : ''}
       </div>`).join('');
 
-  P.certifications = () => `<div class="relicgrid">` + CONTENT.certifications.map(ct => `
+  P.certifications = () => (CONTENT.certifications.length ? `<div class="relicgrid">` + CONTENT.certifications.map(ct => `
       <div class="sec-card relic"><span class="relic-seal">✦</span>
         <p class="strong">${esc(ct.name)}</p>
         <p class="faint">${esc(ct.org)} · ${esc(ct.date)}${ct.id ? ' · ID ' + esc(ct.id) : ''}</p>
         ${ct.link ? `<a class="chip small" href="${esc(ct.link)}" target="_blank" rel="noopener">🔗 VERIFY</a>` : ''}
-      </div>`).join('') + `</div>`;
+      </div>`).join('') + `</div>` : emptyNote('No certifications yet — currently focused on my Computer Science & Engineering studies.'));
 
-  P.achievements = () => CONTENT.achievements.map(a => `
+  P.achievements = () => (CONTENT.achievements.length ? CONTENT.achievements.map(a => `
       <div class="sec-card"><h3>🏆 ${esc(a.name)}</h3>
         <p>${esc(a.desc)}</p>
         <p class="faint">${esc(a.org)} · ${esc(a.date)}</p>
         ${a.link ? `<a class="chip small" href="${esc(a.link)}" target="_blank" rel="noopener">🔗 EVIDENCE</a>` : ''}
-      </div>`).join('');
+      </div>`).join('') : emptyNote('No awards or achievements listed yet.'));
 
   P.services = () => `<div class="relicgrid">` + CONTENT.services.map(s => `
       <div class="sec-card"><h3>${esc(s.title)}</h3><p>${esc(s.blurb)}</p></div>`).join('') + `</div>`;
 
-  P.testimonials = () => CONTENT.testimonials.map(t => `
+  P.testimonials = () => (CONTENT.testimonials.length ? CONTENT.testimonials.map(t => `
       <blockquote class="sec-card quote">"${esc(t.quote)}"
         <footer>— <span class="strong">${esc(t.name)}</span>, ${esc(t.role)}</footer>
-      </blockquote>`).join('');
+      </blockquote>`).join('') : emptyNote('No testimonials yet — this section will fill up as I work with more people.'));
 
-  P.blog = () => CONTENT.blog.map(b => `
+  P.blog = () => (CONTENT.blog.length ? CONTENT.blog.map(b => `
       <div class="sec-card"><h3>${esc(b.title)}</h3>
         <p class="faint">${esc(b.date)}</p><p>${esc(b.excerpt)}</p>
         <div class="chips">${b.tags.map(t => `<span class="chip small">${esc(t)}</span>`).join('')}</div>
-      </div>`).join('');
+      </div>`).join('') : emptyNote('No blog posts yet — writing coming soon.'));
 
   P.contact = () => {
     const h = CONTENT.contact, pr = CONTENT.profile;

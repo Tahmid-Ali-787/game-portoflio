@@ -9,18 +9,16 @@ const CONTENT = {
   /* ------------------------------------------------ PROFILE */
   profile: {
     name:        'TAHMID ALI',
-    role:        'Creative Developer',
-    tagline:     'Explore my world. Discover my work.',
-    location:    'Sylhet, Bangladesh',                 // ← EDIT: your city
-    availability: 'Open to freelance & full-time opportunities',
-    email:       'tahmidali789@gmail.com',             // ← EDIT: real email
-    short:       'I build playful, high-performance web experiences — ' +
-                 'part engineer, part designer, part game-maker.',
-    links: [                                          // ← EDIT: real URLs
-      { label: 'GitHub',    link: 'https://github.com/tahmid-ali' },
-      { label: 'LinkedIn',  link: 'https://linkedin.com/in/tahmid-ali' },
-      { label: 'X / Twitter', link: 'https://x.com/tahmid_ali' },
-      { label: 'Dribbble',  link: 'https://dribbble.com/tahmid-ali' },
+    role:        'Computer Science Student',
+    tagline:     'Vibecoding through my life, making efficient decisions',
+    location:    'Sylhet, Bangladesh',
+    availability: 'Open to freelance projects',
+    email:       'tahmidali789@gmail.com',
+    short:       'Larper',
+    links: [
+      { label: 'GitHub',      link: 'https://github.com/Tahmid-Ali-787' },
+      { label: 'LinkedIn',    link: 'https://www.linkedin.com/in/tahmid-ali-6465b5423' },
+      { label: 'X / Twitter', link: 'https://x.com/kingwoodsSPKN' },
     ],
   },
 
@@ -48,22 +46,26 @@ const CONTENT = {
   about: {
     heading: 'About Me',
     paragraphs: [
-      'I am a creative developer with 6 years of experience building ' +
-      'websites, web-apps and browser games. I started as a graphic designer, ' +
-      'fell in love with code, and now live somewhere between pixels and ' +
-      'pull requests.',
-      'My background is frontend-heavy: real-time interfaces, animations and ' +
-      'interactive storytelling — but I ship full-stack features when the ' +
-      'project calls for it.',
-      'Outside of work I draw pixel art, speedrun roguelikes, and compose ' +
-      'chiptune loops for small games.'
+      'I am a Computer Science and Engineering student at Metropolitan ' +
+      'University and a developer who loves exploring many different ' +
+      'technologies.',
+      'I enjoy trying out new tools and I also do competitive programming. ' +
+      'Game development, vibe coding and artificial intelligence are the ' +
+      'areas I am most curious about.'
     ],
     facts: [
-      ['Professional background', '6 years · frontend developer → creative developer'],
-      ['Interests',               'Game design, pixel art, motion design, teaching'],
-      ['Creative philosophy',     'Make it playful, make it fast, make it inclusive'],
-      ['Long-term goal',          'Ship a commercial indie game made in HTML + Canvas'],
-      ['Short-term goal',         'Master shaders & generative art in WebGL'],
+      ['Background',      'Computer Science & Engineering'],
+      ['Interests',       'Game development, vibe coding, artificial intelligence'],
+      ['Also into',       'Competitive programming'],
+      ['Short-term goal', 'Improve my knowledge, develop new skills and gain practical ' +
+                          'experience in my field. I also want to grow my communication, ' +
+                          'problem-solving and time-management abilities, complete my academic ' +
+                          'tasks successfully, and take part in activities that help me grow.'],
+      ['Long-term goal',  'Establish myself as a successful professional in my field, gain ' +
+                          'valuable experience, achieve financial independence and become an ' +
+                          'expert in my profession. I also aspire to take on leadership roles, ' +
+                          'make meaningful contributions to society, and keep improving ' +
+                          'throughout my career.'],
     ],
   },
 
@@ -71,182 +73,108 @@ const CONTENT = {
   skills: [
     {
       group: 'Programming languages',
-      items: ['JavaScript (ES2024)', 'TypeScript', 'HTML5 & CSS3', 'PHP', 'SQL', 'GLSL basics'],
+      items: ['Java', 'JavaScript', 'Python', 'C++'],
     },
     {
-      group: 'Frontend technologies',
-      items: ['React', 'Vue 3', 'Canvas 2D', 'WebGL / Three.js', 'Web Animations API', 'Vite', 'Accessibility (WCAG)'],
+      group: 'Frontend',
+      items: ['HTML', 'CSS'],
     },
     {
-      group: 'Backend technologies',
-      items: ['Node.js', 'Express', 'REST & WebSocket APIs', 'Supabase', 'PostgreSQL', 'Basic Docker'],
+      group: 'Backend',
+      items: ['Node.js'],
     },
     {
       group: 'Frameworks & libraries',
-      items: ['Next.js', 'Nuxt', 'Phaser 3', 'Tailwind CSS', 'GSAP'],
+      items: ['React', 'Next.js'],
     },
     {
       group: 'Design tools',
-      items: ['Aseprite', 'Figma', 'Blender (3D basics)', 'Krita'],
+      items: ['Figma', 'Canva'],
     },
     {
       group: 'Development tools',
-      items: ['Git & GitHub Actions', 'Playwright', 'Lighthouse & profiling', 'Storybook'],
+      items: ['Git', 'GitHub', 'VS Code'],
     },
     {
       group: 'Soft skills',
-      items: ['Clear async communication', 'Mentoring juniors', 'Scope-safe estimation', 'Design–dev bridge'],
+      items: ['Problem solving', 'Leadership'],
     },
   ],
 
   /* ------------------------------------------------------ 4. PROJECTS */
   projects: [
     {
-      name: 'Realms Portfolio (this site)',
-      thumb: '🎮', // emoji placeholder or image URL — swap freely
-      desc: 'A playable 2D platformer portfolio: three connected pixel-art worlds holding all twelve portfolio sections.',
-      problem: 'Classic long-scroll portfolios bore visitors within seconds. I wanted something people *remember*.',
-      role: 'Solo project — game engine, pixel art, level design, chiptune audio, content.',
-      tech: ['Vanilla JS', 'Canvas 2D', 'Web Audio API', 'localStorage'],
-      features: ['Three interconnected worlds', 'Real platformer physics', 'Procedural pixel art & audio', 'Full classic portfolio fallback'],
-      results: 'Demo scenes shared around small dev circles; noticeably longer visitor sessions than my old site.',
-      links: { source: 'https://github.com/your-username/realms-portfolio', demo: null },
+      name: 'Game Inventory Management',
+      thumb: '🎒',
+      desc: 'Categorize your inventory to select the best item quickly without hassle.',
+      problem: 'A messy inventory with no description of what an item does creates confusion; this shows everything an item does.',
+      role: 'Solo project — the whole project.',
+      tech: ['HTML', 'Python'],
+      features: ['Add items', 'Delete items', 'Rank items', 'Make builds'],
+      results: 'No public metrics recorded yet.',
+      links: { source: null, demo: null },
     },
     {
-      name: 'Skycastle — browser roguelike platformer',
-      thumb: '🪶',
-      desc: 'Weekly-updated roguelike platformer played by thousands in the browser, zero install.',
-      problem: 'Web games in this genre felt either heavy (multi-MB bundles) or shallow. Skycastle targets <1 MB and 60 fps on a mid-range phone.',
-      role: 'Engine architecture, content pipeline, community, monetization experiments.',
-      tech: ['JavaScript', 'Canvas 2D', 'Procedural generation', 'Sapphira backend (Node)'],
-      features: ['Procedural biomes', 'Daily seeded runs', 'Replay sharing via URL hash', 'Controller + touch support'],
-      results: '60k sessions, average run length 9 minutes, featured on two indie-game newsletters.',
-      links: { source: 'https://github.com/your-username/skycastle', demo: 'https://your-username.itch.io/skycastle' },
-    },
-    {
-      name: 'Kestrel Design System',
-      thumb: '🪁',
-      desc: 'A compact component library with motion-first defaults for a fintech revamp.',
-      problem: 'Five product teams shipped five kinds of buttons and inconsistent loading states.',
-      role: 'Lead frontend dev (3-person core team): tokens, docs site, migration tooling.',
-      tech: ['TypeScript', 'React', 'Storybook', 'Figma API', 'GitHub Actions'],
-      features: ['Design tokens synced from Figma', 'Bundle < 22 kB core', 'Motion reduced automatically per OS setting'],
-      results: 'Adopted by 4 of 5 teams in 2 months; UI bug reports about consistency dropped ~40%.',
-      links: { source: 'https://github.com/your-username/kestrel', demo: null },
+      name: 'ilmpath',
+      thumb: '🕌',
+      desc: 'A guide to a near-perfect life as willed by the Almighty.',
+      problem: 'Teaches people about Islam, clears confusion about certain matters, and builds a vast amount of knowledge about Islam and its way of life.',
+      role: 'Frontend',
+      tech: ['HTML', 'CSS', 'JavaScript'],
+      features: [
+        'Track salah, Quran recitation and good deeds',
+        'Authentic Islamic teachings through lessons',
+        'Ask a Mufti any question for clarification',
+      ],
+      results: 'No public metrics recorded yet.',
+      links: { source: null, demo: null },
     },
   ],
 
   /* --------------------------------------------- 5. WORK EXPERIENCE (Elden) */
-  experience: [
-    {
-      org: 'Freelance — self-employed',
-      title: 'Creative Developer',
-      dates: '2023 · present',
-      duties: [
-        'Design & build interactive marketing sites and micro-games for agencies',
-        'Performance budgets: every site shipped under 300 kB JS',
-      ],
-      tech: ['JavaScript/TS', 'Canvas & WebGL', 'GSAP', 'Node'],
-      achievements: ['4 sites won Awwwards Honorable Mentions', 'Grew a 2-person studio partnership'],
-      link: 'https://your-username.dev/freelance',
-    },
-    {
-      org: 'Brightcloud Studio',
-      title: 'Frontend Developer',
-      dates: '2021 · 2023',
-      duties: [
-        'Owned the real-time dashboard for 40k daily users',
-        'Led accessibility overhaul to WCAG AA across the product',
-      ],
-      tech: ['React', 'TypeScript', 'WebSocket', 'Storybook'],
-      achievements: ['Cut dashboard Time-to-Interactive from 4.1s to 1.2s', 'Mentored two junior developers'],
-      link: null,
-    },
-    {
-      org: 'Pixelry Agency',
-      title: 'Web Developer',
-      dates: '2019 · 2021',
-      duties: [
-        'Built 20+ client sites on WordPress & custom stacks',
-        'Introduced a shared build pipeline and lint standards',
-      ],
-      tech: ['JavaScript', 'PHP', 'SCSS', 'Webpack'],
-      achievements: ['Agency delivery time per site dropped from 3 weeks → 8 days'],
-      link: null,
-    },
-  ],
+  experience: [],
 
   /* ----------------------------------------------- 6. EDUCATION (Elden) */
   education: [
     {
-      school: 'Boğaziçi University',
+      school: 'Metropolitan University',
       degree: 'B.Sc.',
-      field: 'Computer Engineering',
-      dates: '2015 · 2019',
-      coursework: ['Data structures & algorithms', 'Computer graphics', 'Human–computer interaction', 'Databases'],
-      honors: ['Graduation project: physics sandbox for kids (best demo award)'],
-    },
-    {
-      school: 'GameDev.tv / European independent courses',
-      degree: 'Certificates & self-study',
-      field: '2D game art & workshop sound design',
-      dates: '2019 · ongoing',
-      coursework: ['Pixel art fundamentals (Aseprite)', 'Foley & chiptune arrangement'],
+      field: 'Computer Science and Engineering',
+      dates: '2024 · present',
+      coursework: ['Database', 'Artificial Intelligence', 'Operating Systems'],
       honors: [],
     },
   ],
 
   /* ------------------------------------------- 7. CERTIFICATIONS (Elden) */
-  certifications: [
-    { name: 'AWS Certified Cloud Practitioner', org: 'Amazon Web Services', date: '2022', id: 'AWS-CP-7F41', link: null },
-    { name: 'Google UX Design Professional Certificate', org: 'Google · Coursera', date: '2021', id: 'GOOGLE-UX-2291', link: 'https://coursera.org/verify/fake-id-2291' },
-    { name: 'Microsoft Certified: Azure Fundamentals (AZ-900)', org: 'Microsoft', date: '2020', id: 'MS-900-1183', link: null },
-    { name: 'freeCodeCamp Responsive Web Design', org: 'freeCodeCamp', date: '2019', id: null, link: null },
-  ],
+  certifications: [],
 
   /* -------------------------------------------- 8. ACHIEVEMENTS (Elden) */
-  achievements: [
-    { name: 'Awwwards — Honorable Mention', desc: 'For the “Kraft” interactive product site (creative dev & motion).', date: '2024', org: 'Awwwards', link: null },
-    { name: 'Game Jam Winner — “Tiny Realms”', desc: '1st place / 87 teams at Global Game Jam local site; built a 2-player co-op puzzle platformer in 48h.', date: '2023', org: 'Global Game Jam', link: null },
-    { name: 'Speaker — FrontendFest 2023', desc: 'Talk: “Scroll-driven storytelling with zero libraries”.', date: '2023', org: 'FrontendFest', link: 'https://your-username.dev/talks/frontendfest-2023' },
-    { name: 'Open-source maintainer of the year nominee', desc: 'For kestrel-ui, a lightweight accessible component set (community nomination).', date: '2022', org: 'OpenStack Community Summit (local)', link: null },
-  ],
+  achievements: [],
 
   /* ----------------------------------------------- 9. SERVICES (Cyber) */
   services: [
-    { title: 'Web development', blurb: 'Full websites & apps — from architecture to deploy, accessible and fast by default.' },
-    { title: 'Frontend engineering', blurb: 'Component systems, real-time UIs, animation and performance budgets.' },
-    { title: 'Backend development', blurb: 'APIs, realtime data (WebSocket), auth and databases on Node & Postgres stacks.' },
-    { title: 'UI / UX design', blurb: 'Wireframes → polished UI kits, prototypes in Figma, design tokens that survive contact with code.' },
-    { title: 'Game development', blurb: 'Browser games in Canvas/Phaser — marketing minigames, interactive ads, playable demos.' },
-    { title: 'Creative coding', blurb: 'Generative visuals, scrollytelling, WebGL experiments and data-art installations.' },
+    { title: 'Frontend development', blurb: 'Responsive, accessible interfaces built with HTML, CSS, JavaScript, React and Next.js.' },
+    { title: 'Web design', blurb: 'Clean, usable layouts and UI in Figma and Canva — from wireframe to polished screens.' },
+    { title: 'Cybersecurity', blurb: 'Security-minded development with secure coding practices and basic hardening for web projects.' },
   ],
 
   /* ------------------------------------------- 10. TESTIMONIALS (Cyber) */
-  testimonials: [
-    { quote: 'Alex turned our brief into a playable world. The launch got more shares than our paid campaign.', name: 'Mira K.', role: 'Marketing Lead, Nimbus Toys' },
-    { quote: 'Rare mix: ships like an engineer, designs like an artist. Our design system finally stuck.', name: 'Tomasz W.', role: 'Product Manager, Kestrel' },
-    { quote: 'Handed over a game jam concept; Alex had it running 60fps on school tablets within two weeks.', name: 'Leyla A.', role: 'EdTech Founder' },
-  ],
+  testimonials: [],
 
   /* ------------------------------------------------ 11. BLOG (Cyber) */
-  blog: [
-    { title: 'A platformer physics engine in 300 lines', date: '2025-08-14', tags: ['JavaScript', 'Game dev'], excerpt: 'The exact collision, coyote-time and jump-buffering trick set that powers this website.' },
-    { title: 'Choosing pixel-art constraints before you open Aseprite', date: '2025-05-02', tags: ['Pixel art', 'Design'], excerpt: 'Why picking 3 shades and a 16px grid first makes your sprites 10× faster to draw.' },
-    { title: 'Scroll storytelling without libraries', date: '2024-11-21', tags: ['Creative coding'], excerpt: 'A tiny IntersectionObserver pattern that powers scrollytelling sites under 60 kB.' },
-  ],
+  blog: [],
 
   /* ---------------------------------------------- 12. CONTACT (Cyber) */
   contact: {
     heading: 'Open a Channel',
-    note: 'The best way to reach me is email — I answer within 48 hours. For anything urgent, ping me on X.',
-    email: 'hello@tahmidali.dev',
+    note: 'The best way to reach me is email — expected reply time: within a year.',
+    email: 'tahmidali789@gmail.com',
     socials: [
-      { label: 'GitHub',    link: 'https://github.com/tahmid-ali' },
-      { label: 'LinkedIn',  link: 'https://linkedin.com/in/tahmid-ali' },
-      { label: 'X / Twitter', link: 'https://x.com/tahmid_ali' },
-      { label: 'Dribbble',  link: 'https://dribbble.com/tahmid-ali' },
+      { label: 'GitHub',      link: 'https://github.com/Tahmid-Ali-787' },
+      { label: 'LinkedIn',    link: 'https://www.linkedin.com/in/tahmid-ali-6465b5423' },
+      { label: 'X / Twitter', link: 'https://x.com/kingwoodsSPKN' },
     ],
-    availability: 'Booking freelance projects for Q1 next year.',
+    availability: 'Open to freelance projects',
   },
 };
